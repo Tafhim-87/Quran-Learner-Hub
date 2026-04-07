@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Quran Learning App"
+version = "1.0.0"
+id = "artifacts/quran-learning"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23766
+
+[services.development]
+run = "pnpm --filter @workspace/quran-learning run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/quran-learning", "run", "build" ]
+publicDir = "artifacts/quran-learning/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23766"
+BASE_PATH = "/"
